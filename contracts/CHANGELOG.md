@@ -5,6 +5,8 @@ All notable changes to the shared HTTP contract. Contract-level semver:
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-02
+
 ### Added
 - `Category` and `Subcategory` gained optional `icon` and `color` fields, both
   nullable and opaque to the back-end (max 48 and 32 chars). The back-end
@@ -12,6 +14,10 @@ All notable changes to the shared HTTP contract. Contract-level semver:
   or palette and without supplying defaults. `PATCH` clears a field with an
   empty string; on a subcategory `null` means "inherit from the category".
   Additive, non-breaking (minor).
+
+## [0.1.0] - 2026-10-12
+
+### Added
 - Initial contract migrated from the root `API_CONTRACT.md` bridge.
 
 ### Notes
