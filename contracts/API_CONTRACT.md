@@ -95,7 +95,8 @@ Use the token on subsequent requests: `Authorization: Bearer <token>`.
   "description": "Food",
   "type": "OUTCOME",
   "icon": "shopping-basket",
-  "color": "amber"
+  "color": "amber",
+  "archivedAt": null
 }
 ```
 
@@ -107,6 +108,7 @@ Use the token on subsequent requests: `Authorization: Bearer <token>`.
 | `type`        | string         | `INCOME` \| `OUTCOME`                     |
 | `icon`        | string \| null | Opaque client identifier, max 48 chars    |
 | `color`       | string \| null | Opaque client token, max 32 chars         |
+| `archivedAt`  | string \| null | ISO-8601 timestamp; `null` = active       |
 
 `Subcategory`:
 
@@ -117,7 +119,8 @@ Use the token on subsequent requests: `Authorization: Bearer <token>`.
   "subcategoryName": "Vegetables",
   "subcategoryDescription": "Fresh produce",
   "icon": null,
-  "color": null
+  "color": null,
+  "archivedAt": null
 }
 ```
 
@@ -129,6 +132,7 @@ Use the token on subsequent requests: `Authorization: Bearer <token>`.
 | `subcategoryDescription`| string         |                                        |
 | `icon`                  | string \| null | `null` = inherit from the category     |
 | `color`                 | string \| null | `null` = inherit from the category     |
+| `archivedAt`            | string \| null | ISO-8601 timestamp; `null` = active    |
 
 `icon` and `color` are **opaque to the back-end**: it stores the text the client
 sends and returns it unchanged. It does not validate either against a catalog
@@ -148,8 +152,16 @@ or a palette, and it supplies no defaults — a client that omits them gets
 | `GET`    | `/api/categories/{categoryId}/subcategories`        | yes  | `200 OK`         | —                                             |
 | `PATCH`  | `/api/categories/{categoryId}/subcategories/{subcategoryId}` | yes | `200 OK` | `{ name?, description?, icon?, color? }`  |
 | `DELETE` | `/api/categories/{categoryId}/subcategories/{subcategoryId}` | yes | `204 No Content` | —                             |
+| `POST`   | `/api/categories/{id}/archive`                      | yes  | `200 OK`         | —                                             |
+| `POST`   | `/api/categories/{id}/unarchive`                    | yes  | `200 OK`         | —                                             |
+| `POST`   | `/api/categories/{categoryId}/subcategories/{subcategoryId}/archive`   | yes | `200 OK` | —                                  |
+| `POST`   | `/api/categories/{categoryId}/subcategories/{subcategoryId}/unarchive` | yes | `200 OK` | —                                  |
 
 Deleting a category or subcategory that still has movements returns `409`.
+
+Archiving keeps the row and its history: list and detail responses still return
+it with `archivedAt` set. Creating or moving a movement into an archived
+category or subcategory returns `409`.
 
 Create category request:
 
