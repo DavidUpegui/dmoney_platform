@@ -5,6 +5,10 @@ All notable changes to the shared HTTP contract. Contract-level semver:
 
 ## [Unreleased]
 
+### Changed
+- Documented that deleting a tag detaches it from its movements and keeps the
+  movements. Semantics only, no wire change (patch).
+
 ## [0.2.0] - 2026-11-02
 
 ### Added

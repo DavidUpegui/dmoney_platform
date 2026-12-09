@@ -215,6 +215,9 @@ Edit subcategory request (all fields optional):
 | `PATCH`  | `/api/tags/{id}` | yes | `200 OK`         | `{ name?, description? }`      |
 | `DELETE` | `/api/tags/{id}` | yes | `204 No Content` | —                            |
 
+Deleting a tag detaches it from every movement that used it; the movements are
+kept. A tag name is unique per user, ignoring case.
+
 Create tag request:
 
 ```json
