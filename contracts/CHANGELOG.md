@@ -5,6 +5,13 @@ All notable changes to the shared HTTP contract. Contract-level semver:
 
 ## [Unreleased]
 
+### Added
+- `Category` and `Subcategory` expose nullable `archivedAt`, and archive /
+  unarchive actions are available at
+  `POST /api/categories/{id}/archive|unarchive` and the subcategory equivalent.
+  Archived rows remain readable; new or reassigned movements cannot use them.
+  Additive, non-breaking (minor).
+
 ### Changed
 - Documented that deleting a tag detaches it from its movements and keeps the
   movements. Semantics only, no wire change (patch).
