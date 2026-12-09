@@ -11,6 +11,9 @@ All notable changes to the shared HTTP contract. Contract-level semver:
   `POST /api/categories/{id}/archive|unarchive` and the subcategory equivalent.
   Archived rows remain readable; new or reassigned movements cannot use them.
   Additive, non-breaking (minor).
+- Category and subcategory merge actions move the affected movements to a target
+  subcategory and delete the source, returning the moved counts. Additive,
+  non-breaking (minor).
 
 ### Changed
 - Documented that deleting a tag detaches it from its movements and keeps the

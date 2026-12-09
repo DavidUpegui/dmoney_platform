@@ -156,12 +156,20 @@ or a palette, and it supplies no defaults — a client that omits them gets
 | `POST`   | `/api/categories/{id}/unarchive`                    | yes  | `200 OK`         | —                                             |
 | `POST`   | `/api/categories/{categoryId}/subcategories/{subcategoryId}/archive`   | yes | `200 OK` | —                                  |
 | `POST`   | `/api/categories/{categoryId}/subcategories/{subcategoryId}/unarchive` | yes | `200 OK` | —                                  |
+| `POST`   | `/api/categories/{sourceCategoryId}/merge`          | yes  | `200 OK`         | `{ targetCategoryId, targetSubcategoryId }`   |
+| `POST`   | `/api/categories/{categoryId}/subcategories/{sourceSubcategoryId}/merge` | yes | `200 OK` | `{ targetSubcategoryId }`            |
 
 Deleting a category or subcategory that still has movements returns `409`.
 
 Archiving keeps the row and its history: list and detail responses still return
 it with `archivedAt` set. Creating or moving a movement into an archived
 category or subcategory returns `409`.
+
+Merging moves every affected movement to the target subcategory in one
+transaction and then deletes the source. A category merge requires the target
+category to have the same type and the target subcategory to belong to it.
+The response reports `movedMovements` (and `deletedSubcategories` for a
+category merge). Self-merges and archived targets return `400`/`409`.
 
 Create category request:
 
