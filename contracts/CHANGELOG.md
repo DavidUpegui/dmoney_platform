@@ -14,6 +14,9 @@ All notable changes to the shared HTTP contract. Contract-level semver:
 - Category and subcategory merge actions move the affected movements to a target
   subcategory and delete the source, returning the moved counts. Additive,
   non-breaking (minor).
+- Error responses gain an optional `details` object. The in-use `409` on delete
+  now reports `movementCount` and the available `actions`. Additive,
+  non-breaking (minor).
 
 ### Changed
 - Documented that deleting a tag detaches it from its movements and keeps the

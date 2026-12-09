@@ -353,16 +353,21 @@ All error responses share the same shape:
   "status": 404,
   "error": "Not Found",
   "message": "Category not found",
-  "timestamp": "2026-10-08T12:34:56Z"
+  "timestamp": "2026-10-08T12:34:56Z",
+  "details": null
 }
 ```
 
-| Field       | Type   | Notes                                   |
-| ----------- | ------ | --------------------------------------- |
-| `status`    | number | HTTP status code                        |
-| `error`     | string | HTTP reason phrase                      |
-| `message`   | string | human-readable detail                   |
-| `timestamp` | string | ISO-8601 instant                        |
+| Field       | Type            | Notes                                   |
+| ----------- | --------------- | --------------------------------------- |
+| `status`    | number          | HTTP status code                        |
+| `error`     | string          | HTTP reason phrase                      |
+| `message`   | string          | human-readable detail                   |
+| `timestamp` | string          | ISO-8601 instant                        |
+| `details`   | object \| null  | optional machine-readable context       |
+
+A `409` caused by deleting a category or subcategory in use carries
+`details.movementCount` and `details.actions` (`["archive", "merge"]`).
 
 Status codes you can expect:
 
